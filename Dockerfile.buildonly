@@ -1,6 +1,9 @@
-ARG SERVERBASE=24.11-py3
+ARG TORCHBASE=25.06-py3
+ARG TORCHREPO=nvcr.io/nvidia/pytorch
+ARG SERVERBASE=25.08dev-py3
+ARG SERVERREPO=fastml/tritonserver
 
-FROM nvcr.io/nvidia/pytorch:${SERVERBASE} AS builder
+FROM ${TORCHREPO}:${TORCHBASE} AS builder
 
 ENV FORCE_CUDA=1
 ARG LIB_WITH_CUDA=ON
@@ -39,7 +42,7 @@ RUN pushd pytorch_sparse &&\
 RUN git clone https://github.com/pyg-team/pytorch_geometric.git
 RUN pushd pytorch_geometric && pip install -e . && popd
 
-FROM nvcr.io/nvidia/tritonserver:${SERVERBASE}
+FROM ${SERVERREPO}:${SERVERBASE}
 
 ENV LD_LIBRARY_PATH="/opt/tritonserver/backends/pytorch:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64"
 

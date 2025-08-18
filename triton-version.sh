@@ -1,4 +1,3 @@
 #!/bin/bash
 
-export TRITON_VERSION="24.11-py3"
-
+export TRITON_VERSION="25.08dev-py3"
